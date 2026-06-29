@@ -1,0 +1,789 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⛷️ 高山滑雪运动推广 — 探索冰雪之巅</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          glacier: { 400: "#64b5f6", 500: "#42a5f5", 600: "#1e88e5" },
+          flame: { 400: "#ff7043", 500: "#ff5722" }
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg-deep: #0b1424; --bg-mid: #111d3a;
+  --glacier: #42a5f5; --glacier-light: #90caf9;
+  --flame: #ff5722; --flame-warm: #ff8a65;
+  --glass: rgba(15,25,55,0.65); --glass-border: rgba(66,165,245,0.18);
+  --text-dim: rgba(255,255,255,0.55); --text-body: rgba(255,255,255,0.78);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:#fff;font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;overflow-x:hidden}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(48px);transition:opacity .8s var(--ease-out-expo),transform .8s var(--ease-out-expo)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* ===== NAVIGATION ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 0;transition:all .45s var(--ease-out-expo)}
+#navbar.scrolled{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--glass-border);box-shadow:0 4px 30px rgba(0,0,0,.4);padding:.7rem 0}
+.nav-link{position:relative;color:rgba(255,255,255,.78);text-decoration:none;font-size:.92rem;letter-spacing:.02em;transition:color .3s;padding:.35rem 0}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--glacier);transition:width .35s var(--ease-out-expo)}
+.nav-link:hover{color:#fff}.nav-link:hover::after{width:100%}
+
+/* ===== HERO ===== */
+.hero-section{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1551698618-1dfe5d97d3ff?w=1920&q=80') center/cover no-repeat;will-change:transform}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,36,.55) 0%,rgba(11,20,36,.78) 60%,var(--bg-deep) 100%)}
+.hero-title{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.08;background:linear-gradient(135deg,#fff 0%,var(--glacier-light) 50%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--text-dim);font-weight:300;letter-spacing:.08em}
+
+/* ===== BUTTONS ===== */
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2.2rem;border-radius:999px;font-weight:600;font-size:.95rem;letter-spacing:.04em;cursor:pointer;border:none;transition:all .4s var(--ease-out-expo);text-decoration:none;position:relative;overflow:hidden}
+.btn-primary-fill{background:linear-gradient(135deg,var(--glacier) 0%,#1e88e5 100%);color:#fff;box-shadow:0 4px 24px rgba(66,165,245,.35)}
+.btn-primary-fill:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 36px rgba(66,165,245,.5)}
+.btn-primary-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.btn-primary-outline:hover{border-color:var(--glacier);color:var(--glacier-light);transform:translateY(-3px) scale(1.04);box-shadow:0 4px 24px rgba(66,165,245,.2)}
+
+/* ===== GLASS CARDS ===== */
+.glass-card{background:var(--glass);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-border);border-radius:1.25rem;padding:2rem;transition:all .45s var(--ease-out-expo);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.glass-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 1px rgba(66,165,245,.25);border-color:rgba(66,165,245,.35)}
+
+/* ===== SECTIONS ===== */
+.section-pad{padding:7rem 1.5rem}
+.section-title{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.01em;margin-bottom:.6rem}
+.section-title .accent{color:var(--glacier)}
+.section-sub{color:var(--text-dim);font-size:1.05rem;font-weight:300;max-width:600px}
+.section-divider{width:64px;height:3px;background:linear-gradient(90deg,var(--glacier),transparent);margin:1.2rem 0 2rem;border-radius:2px}
+
+/* ===== RESORTS SCROLL ===== */
+.resort-scroll{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--glacier) transparent}
+.resort-scroll::-webkit-scrollbar{height:5px}
+.resort-scroll::-webkit-scrollbar-track{background:transparent}
+.resort-scroll::-webkit-scrollbar-thumb{background:var(--glacier);border-radius:10px}
+.resort-card{min-width:320px;max-width:420px;flex-shrink:0;scroll-snap-align:start;border-radius:1.25rem;overflow:hidden;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);transition:all .4s var(--ease-out-expo)}
+.resort-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 0 1px rgba(66,165,245,.3)}
+.resort-img{width:100%;height:220px;object-fit:cover}
+.resort-body{padding:1.3rem 1.5rem}
+.difficulty-tag{display:inline-block;padding:.25rem .85rem;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.05em}
+.tag-beginner{background:rgba(76,175,80,.2);color:#81c784}
+.tag-intermediate{background:rgba(66,165,245,.2);color:#64b5f6}
+.tag-expert{background:rgba(255,87,34,.2);color:#ff8a65}
+
+/* ===== PARTICLES ===== */
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10}
+
+/* ===== SKI TRAIL LIGHT ===== */
+.trail-line{position:absolute;width:1px;height:60%;background:linear-gradient(180deg,transparent,rgba(66,165,245,.5),transparent);top:20%;animation:trailSweep 5s ease-in-out infinite;opacity:.6}
+.trail-line:nth-child(1){left:25%;animation-delay:0s}
+.trail-line:nth-child(2){left:50%;animation-delay:1.8s}
+.trail-line:nth-child(3){left:75%;animation-delay:3.2s}
+@keyframes trailSweep{0%,100%{transform:translateX(-30px);opacity:.2}50%{transform:translateX(30px);opacity:.7}}
+
+/* ===== STATS ===== */
+.stat-number{font-size:clamp(2.5rem,5vw,3.8rem);font-weight:900;background:linear-gradient(135deg,#fff,var(--glacier-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu{display:none}
+.mobile-menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(11,20,36,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:1.5rem;gap:1rem;border-bottom:1px solid var(--glass-border)}
+.parallax-bg{will-change:transform}
+
+/* ===== ICON BOX ===== */
+.icon-box{width:64px;height:64px;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:linear-gradient(135deg,rgba(66,165,245,.15),rgba(66,165,245,.05));border:1px solid rgba(66,165,245,.25);margin-bottom:1.2rem;transition:all .4s var(--ease-out-expo)}
+.glass-card:hover .icon-box{background:linear-gradient(135deg,rgba(66,165,245,.25),rgba(66,165,245,.1));border-color:rgba(66,165,245,.5);box-shadow:0 0 24px rgba(66,165,245,.2)}
+
+/* ===== FOOTER ===== */
+.footer-link{color:var(--text-dim);text-decoration:none;transition:color .3s;font-size:.9rem}
+.footer-link:hover{color:var(--glacier-light)}
+.social-icon{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text-dim);transition:all .35s var(--ease-out-expo);font-size:1.1rem}
+.social-icon:hover{background:rgba(66,165,245,.15);border-color:var(--glacier);color:var(--glacier-light);transform:translateY(-3px);box-shadow:0 6px 20px rgba(66,165,245,.25)}
+
+/* ===== AUDIO CONTROL BUTTON (bottom-right fixed) ===== */
+.audio-ctrl-wrapper{position:fixed;bottom:2rem;right:2rem;z-index:999;display:flex;align-items:center;gap:0}
+.audio-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);color:#fff;font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease-out-expo);box-shadow:0 4px 24px rgba(0,0,0,.35);flex-shrink:0;position:relative;z-index:2}
+.audio-btn:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(66,165,245,.3);border-color:rgba(66,165,245,.45);color:var(--glacier-light)}
+/* 播放状态呼吸动画 */
+.audio-btn.playing{animation:breathe 2s ease-in-out infinite}
+.audio-btn.playing i{animation:breatheIcon 2s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 4px 24px rgba(0,0,0,.35),0 0 0 0 rgba(66,165,245,.4)}50%{box-shadow:0 4px 24px rgba(0,0,0,.35),0 0 0 12px rgba(66,165,245,0)}}
+@keyframes breatheIcon{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* 音量滑块 */
+.volume-slider-container{overflow:hidden;width:0;transition:width .4s var(--ease-out-expo),opacity .4s var(--ease-out-expo),margin .4s var(--ease-out-expo);opacity:0;margin-left:0;display:flex;align-items:center}
+.audio-ctrl-wrapper:hover .volume-slider-container,
+.audio-ctrl-wrapper.expanded .volume-slider-container{width:100px;opacity:1;margin-left:.75rem}
+.volume-slider{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.15);outline:none;cursor:pointer}
+.volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--glacier);cursor:pointer;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .2s}
+.volume-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.volume-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--glacier);cursor:pointer;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .section-pad{padding:4rem 1rem}
+  .desktop-nav{display:none!important}
+  .mobile-toggle{display:flex!important}
+  .resort-card{min-width:260px}
+  .glass-card{padding:1.5rem}
+  .audio-ctrl-wrapper{bottom:1.2rem;right:1.2rem}
+  .audio-btn{width:44px;height:44px;font-size:1.1rem}
+  .audio-ctrl-wrapper:hover .volume-slider-container,
+  .audio-ctrl-wrapper.expanded .volume-slider-container{width:80px}
+}
+@media(min-width:769px){
+  .mobile-toggle{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SNOW PARTICLES CANVAS ===== -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===== BACKGROUND AUDIO ELEMENT (原生 audio，控件隐藏) ===== -->
+<!-- 
+  ⚠️ 音频源地址替换说明：
+  将下方 src 替换为你自己的《夏天的风》副歌高潮音频文件路径。
+  支持的格式：mp3 / ogg / wav
+  CHORUS_START / CHORUS_END 变量（在 JS 中）控制高潮循环区间，
+  请根据你的音频文件实际高潮位置调整（单位：秒）。
+-->
+<audio id="bgm" preload="auto" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== NAVIGATION BAR ===== -->
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-3 text-white no-underline">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style="background:linear-gradient(135deg,var(--glacier),#1e88e5)">⛷️</div>
+      <span class="font-bold text-lg tracking-wide">ALPINE<span style="color:var(--glacier)">PEAK</span></span>
+    </a>
+    <div class="desktop-nav flex items-center gap-8">
+      <a href="#categories" class="nav-link">项目分类</a>
+      <a href="#equipment" class="nav-link">核心装备</a>
+      <a href="#resorts" class="nav-link">全球雪场</a>
+      <a href="#techniques" class="nav-link">技巧科普</a>
+      <a href="#stats" class="nav-link">赛事数据</a>
+      <!-- 导航栏音频快捷按钮 -->
+      <button id="navAudioBtn" class="nav-link bg-transparent border-none cursor-pointer" onclick="toggleAudioFromNav()" title="背景音乐">
+        <i class="fa-solid fa-music"></i>
+      </button>
+    </div>
+    <button class="mobile-toggle text-white text-2xl bg-transparent border-none cursor-pointer p-2" onclick="toggleMenu()" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#categories" class="nav-link" onclick="toggleMenu()">项目分类</a>
+    <a href="#equipment" class="nav-link" onclick="toggleMenu()">核心装备</a>
+    <a href="#resorts" class="nav-link" onclick="toggleMenu()">全球雪场</a>
+    <a href="#techniques" class="nav-link" onclick="toggleMenu()">技巧科普</a>
+    <a href="#stats" class="nav-link" onclick="toggleMenu()">赛事数据</a>
+    <button onclick="toggleAudioFromNav();toggleMenu()" class="nav-link bg-transparent border-none cursor-pointer text-left">🎵 背景音乐</button>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="hero" class="hero-section">
+  <div class="hero-bg parallax-bg" data-parallax="0.35"></div>
+  <div class="hero-overlay"></div>
+  <div class="trail-line"></div><div class="trail-line"></div><div class="trail-line"></div>
+  <div class="relative z-20 text-center px-6 max-w-4xl mx-auto">
+    <div class="reveal">
+      <p class="hero-subtitle mb-4 tracking-widest uppercase" style="color:var(--glacier-light)">EXPLORE THE PEAK</p>
+      <h1 class="hero-title mb-6">征服冰雪之巅<br>感受速度与激情</h1>
+      <p class="text-lg mb-10" style="color:var(--text-body);max-width:560px;margin-left:auto;margin-right:auto">从阿尔卑斯到落基山脉，探索高山滑雪的无限魅力。专业装备、顶级雪场、科学训练，一切从这里开始。</p>
+    </div>
+    <div class="reveal reveal-delay-2 flex flex-wrap gap-4 justify-center">
+      <a href="#categories" class="btn-primary btn-primary-fill"><i class="fa-solid fa-mountain"></i> 了解滑雪</a>
+      <a href="#equipment" class="btn-primary btn-primary-outline"><i class="fa-solid fa-shield-halved"></i> 装备指南</a>
+    </div>
+    <div class="reveal reveal-delay-3 mt-16">
+      <div class="inline-block" style="animation:bounce 2s infinite">
+        <a href="#categories" style="color:rgba(255,255,255,.4);font-size:1.8rem;transition:color .3s" onmouseenter="this.style.color='var(--glacier)'" onmouseleave="this.style.color='rgba(255,255,255,.4)'"><i class="fa-solid fa-chevron-down"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKI CATEGORIES ===== -->
+<section id="categories" class="section-pad relative" style="background:linear-gradient(180deg,var(--bg-deep) 0%,var(--bg-mid) 50%,var(--bg-deep) 100%)">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <h2 class="section-title"><span class="accent">滑雪项目</span>分类</h2>
+      <p class="section-sub mx-auto">四种主流滑雪类型，满足从初学者到专业运动员的不同需求</p>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-card reveal reveal-delay-1">
+        <div class="icon-box"><i class="fa-solid fa-mountain-sun" style="color:var(--glacier)"></i></div>
+        <h3 class="text-xl font-bold mb-3">⛷️ 高山滑雪</h3>
+        <p style="color:var(--text-dim);font-size:.92rem;line-height:1.7">奥运会核心项目，含大回转、超级大回转等，考验速度与技术的极限平衡。</p>
+      </div>
+      <div class="glass-card reveal reveal-delay-2">
+        <div class="icon-box"><i class="fa-solid fa-star" style="color:var(--flame-warm)"></i></div>
+        <h3 class="text-xl font-bold mb-3">🎿 自由式滑雪</h3>
+        <p style="color:var(--text-dim);font-size:.92rem;line-height:1.7">雪上技巧、空中技巧与U型场地，创意与技巧的完美结合。</p>
+      </div>
+      <div class="glass-card reveal reveal-delay-3">
+        <div class="icon-box"><i class="fa-solid fa-snowflake" style="color:#81d4fa"></i></div>
+        <h3 class="text-xl font-bold mb-3">🏂 单板滑雪</h3>
+        <p style="color:var(--text-dim);font-size:.92rem;line-height:1.7">单板滑行、跳台、障碍技巧，自由与个性的极限表达。</p>
+      </div>
+      <div class="glass-card reveal reveal-delay-4">
+        <div class="icon-box"><i class="fa-solid fa-person-skiing" style="color:#a5d6a7"></i></div>
+        <h3 class="text-xl font-bold mb-3">🏔️ 越野滑雪</h3>
+        <p style="color:var(--text-dim);font-size:.92rem;line-height:1.7">长距离耐力项目，考验心肺功能与意志力，被称为"雪上马拉松"。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EQUIPMENT SECTION ===== -->
+<section id="equipment" class="section-pad relative" style="background:linear-gradient(180deg,var(--bg-deep),var(--bg-mid),var(--bg-deep))">
+  <div class="absolute inset-0 parallax-bg" data-parallax="0.08" style="opacity:.03;background:url('https://images.unsplash.com/photo-1468436139062-f60a71c5c892?w=1920&q=80') center/cover"></div>
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="reveal text-center mb-14">
+      <h2 class="section-title"><span class="accent">核心</span>装备展示</h2>
+      <p class="section-sub mx-auto">专业级滑雪装备，为每一次滑行保驾护航</p>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-card reveal reveal-delay-1 overflow-hidden p-0">
+        <img src="https://images.unsplash.com/photo-1551524559-8af4e66224f0?w=600&q=80" alt="雪板" class="w-full h-52 object-cover">
+        <div class="p-5"><h3 class="text-lg font-bold mb-2">🏔️ 竞技雪板</h3><p style="color:var(--text-dim);font-size:.88rem;line-height:1.6">碳纤维复合结构，精准弧度设计，在高速滑行中提供卓越稳定性与操控反馈。</p></div>
+      </div>
+      <div class="glass-card reveal reveal-delay-2 overflow-hidden p-0">
+        <img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=600&q=80" alt="雪鞋" class="w-full h-52 object-cover">
+        <div class="p-5"><h3 class="text-lg font-bold mb-2">👢 专业雪鞋</h3><p style="color:var(--text-dim);font-size:.88rem;line-height:1.6">热塑内胆贴合足型，四扣锁紧系统，精准力量传导，兼顾舒适与竞技表现。</p></div>
+      </div>
+      <div class="glass-card reveal reveal-delay-3 overflow-hidden p-0">
+        <img src="https://images.unsplash.com/photo-1621459857365-c7be788ab7b5?w=600&q=80" alt="头盔" class="w-full h-52 object-cover">
+        <div class="p-5"><h3 class="text-lg font-bold mb-2">⛑️ 防护头盔</h3><p style="color:var(--text-dim);font-size:.88rem;line-height:1.6">MIPS多向冲击防护系统，轻量化外壳，EPS缓冲层，安全与舒适并行不悖。</p></div>
+      </div>
+      <div class="glass-card reveal reveal-delay-4 overflow-hidden p-0">
+        <img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&q=80" alt="护具" class="w-full h-52 object-cover">
+        <div class="p-5"><h3 class="text-lg font-bold mb-2">🛡️ 全面护具</h3><p style="color:var(--text-dim);font-size:.88rem;line-height:1.6">护膝护肘护腕三位一体，D3O智能材料，柔软贴合瞬间硬化，极限守护。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESORTS SECTION ===== -->
+<section id="resorts" class="section-pad" style="background:var(--bg-deep)">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <h2 class="section-title"><span class="accent">全球</span>雪场推荐</h2>
+      <p class="section-sub mx-auto">精选世界顶级滑雪胜地，每一处都是滑雪爱好者的天堂</p>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="resort-scroll reveal reveal-delay-1">
+      <div class="resort-card">
+        <img src="https://images.unsplash.com/photo-1465362347923-4c91a4b2b9e5?w=800&q=80" alt="霞慕尼" class="resort-img">
+        <div class="resort-body">
+          <div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold">🇫🇷 霞慕尼</h3><span class="difficulty-tag tag-expert">专家级</span></div>
+          <p style="color:var(--text-dim);font-size:.88rem">法国 · 阿尔卑斯山脚下，首届冬奥会举办地，传奇雪道 Vallee Blanche 闻名于世。</p>
+        </div>
+      </div>
+      <div class="resort-card">
+        <img src="https://images.unsplash.com/photo-1520962922320-2038cdb7a5d2?w=800&q=80" alt="惠斯勒" class="resort-img">
+        <div class="resort-body">
+          <div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold">🇨🇦 惠斯勒</h3><span class="difficulty-tag tag-intermediate">进阶级</span></div>
+          <p style="color:var(--text-dim);font-size:.88rem">加拿大 · 北美最大滑雪场，超过200条雪道，连续多年被评为北美最佳滑雪度假村。</p>
+        </div>
+      </div>
+      <div class="resort-card">
+        <img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?w=800&q=80" alt="二世谷" class="resort-img">
+        <div class="resort-body">
+          <div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold">🇯🇵 二世谷</h3><span class="difficulty-tag tag-beginner">全级别</span></div>
+          <p style="color:var(--text-dim);font-size:.88rem">日本 · 北海道粉雪天堂，年均降雪量超15米，全球最干燥轻盈的"JAPOW"粉雪。</p>
+        </div>
+      </div>
+      <div class="resort-card">
+        <img src="https://images.unsplash.com/photo-1511137601946-a5e42b9e2106?w=800&q=80" alt="采尔马特" class="resort-img">
+        <div class="resort-body">
+          <div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold">🇨🇭 采尔马特</h3><span class="difficulty-tag tag-intermediate">进阶级</span></div>
+          <p style="color:var(--text-dim);font-size:.88rem">瑞士 · 马特洪峰脚下，365天全年可滑，阿尔卑斯山最高雪场，风景如画。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECHNIQUES SECTION ===== -->
+<section id="techniques" class="section-pad relative" style="background:linear-gradient(180deg,var(--bg-mid),var(--bg-deep),var(--bg-mid))">
+  <div class="absolute inset-0 parallax-bg" data-parallax="0.06" style="opacity:.04;background:url('https://images.unsplash.com/photo-1455058683937-c45857082982?w=1920&q=80') center/cover"></div>
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="reveal text-center mb-14">
+      <h2 class="section-title"><span class="accent">滑雪技巧</span>科普</h2>
+      <p class="section-sub mx-auto">从零基础到进阶，掌握科学滑雪方法，安全享受冰雪乐趣</p>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      <div class="glass-card reveal reveal-delay-1 flex gap-5 items-start">
+        <div class="icon-box flex-shrink-0" style="width:56px;height:56px;border-radius:.85rem;font-size:1.3rem"><i class="fa-solid fa-person-skiing" style="color:var(--glacier)"></i></div>
+        <div><h3 class="font-bold text-lg mb-2">基础站姿</h3><p style="color:var(--text-dim);font-size:.9rem;line-height:1.7">膝盖微曲、重心前倾、双手自然前伸。保持"运动三角"——髋、膝、踝对齐，是稳定滑行的核心基础。</p></div>
+      </div>
+      <div class="glass-card reveal reveal-delay-2 flex gap-5 items-start">
+        <div class="icon-box flex-shrink-0" style="width:56px;height:56px;border-radius:.85rem;font-size:1.3rem"><i class="fa-solid fa-arrow-right-arrow-left" style="color:var(--flame-warm)"></i></div>
+        <div><h3 class="font-bold text-lg mb-2">犁式转弯</h3><p style="color:var(--text-dim);font-size:.9rem;line-height:1.7">初学者第一课——雪板呈V字形，通过重心转移控制方向。掌握后可顺利过渡到平行转弯。</p></div>
+      </div>
+      <div class="glass-card reveal reveal-delay-3 flex gap-5 items-start">
+        <div class="icon-box flex-shrink-0" style="width:56px;height:56px;border-radius:.85rem;font-size:1.3rem"><i class="fa-solid fa-shield-halved" style="color:#81c784"></i></div>
+        <div><h3 class="font-bold text-lg mb-2">安全摔倒</h3><p style="color:var(--text-dim);font-size:.9rem;line-height:1.7">侧身着地、手臂环抱胸前、顺势滚动卸力。学会"聪明地摔倒"比学会滑行更重要。</p></div>
+      </div>
+      <div class="glass-card reveal reveal-delay-4 flex gap-5 items-start">
+        <div class="icon-box flex-shrink-0" style="width:56px;height:56px;border-radius:.85rem;font-size:1.3rem"><i class="fa-solid fa-gauge-high" style="color:var(--glacier-light)"></i></div>
+        <div><h3 class="font-bold text-lg mb-2">刻滑技巧</h3><p style="color:var(--text-dim);font-size:.9rem;line-height:1.7">进阶核心——利用雪板边刃切割雪面，轨迹干净利落。高速下精确控制立刃角度是关键所在。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section id="stats" class="section-pad relative overflow-hidden" style="background:linear-gradient(180deg,var(--bg-deep),#0b162e,var(--bg-deep))">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <h2 class="section-title"><span class="accent">滑雪运动</span>数据</h2>
+      <p class="section-sub mx-auto">一串数字，见证全球滑雪运动的蓬勃发展</p>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal reveal-delay-1"><div class="stat-number" data-target="128" data-suffix="+">0</div><p style="color:var(--text-dim);margin-top:.5rem;font-size:.95rem">全球顶级雪场</p></div>
+      <div class="reveal reveal-delay-2"><div class="stat-number" data-target="350" data-suffix="万">0</div><p style="color:var(--text-dim);margin-top:.5rem;font-size:.95rem">年参与人次</p></div>
+      <div class="reveal reveal-delay-3"><div class="stat-number" data-target="98" data-suffix="+">0</div><p style="color:var(--text-dim);margin-top:.5rem;font-size:.95rem">国际赛事/年</p></div>
+      <div class="reveal reveal-delay-4"><div class="stat-number" data-target="67" data-suffix="国">0</div><p style="color:var(--text-dim);margin-top:.5rem;font-size:.95rem">参与国家地区</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:linear-gradient(180deg,var(--bg-deep),#060d1a);border-top:1px solid rgba(66,165,245,.12)">
+  <div class="max-w-7xl mx-auto px-6 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style="background:linear-gradient(135deg,var(--glacier),#1e88e5)">⛷️</div>
+          <span class="font-bold text-lg">ALPINE<span style="color:var(--glacier)">PEAK</span></span>
+        </div>
+        <p style="color:var(--text-dim);font-size:.88rem;line-height:1.7">致力于推广高山滑雪运动文化，连接热爱冰雪的每一个人。探索、挑战、超越。</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-white">快速导航</h4>
+        <div class="flex flex-col gap-2">
+          <a href="#categories" class="footer-link">滑雪项目分类</a>
+          <a href="#equipment" class="footer-link">核心装备展示</a>
+          <a href="#resorts" class="footer-link">全球雪场推荐</a>
+          <a href="#techniques" class="footer-link">技巧科普</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-white">关注我们</h4>
+        <div class="flex gap-3">
+          <a href="#" class="social-icon"><i class="fa-brands fa-weixin"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-weibo"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t text-center pt-8" style="border-color:rgba(255,255,255,.06)">
+      <p style="color:rgba(255,255,255,.3);font-size:.82rem">© 2026 AlpinePeak. All rights reserved. 高山滑雪运动推广平台</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING AUDIO CONTROL BUTTON ===== -->
+<div class="audio-ctrl-wrapper" id="audioCtrlWrapper">
+  <div class="volume-slider-container">
+    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="30" title="音量">
+  </div>
+  <button class="audio-btn" id="audioBtn" onclick="toggleAudio()" title="播放/暂停背景音乐" aria-label="音乐控制">
+    <i class="fa-solid fa-play"></i>
+  </button>
+</div>
+
+
+<script>
+/* ================================================================
+   ALPINEPEAK — 高山滑雪运动推广
+   所有 JS 交互、动效、视差、粒子系统、音频控制
+   ================================================================ */
+
+/* ---- 音频配置（根据你的音频文件调整） ---- */
+const AUDIO_CONFIG = {
+  chorusStart: 2,    // 高潮起始时间（秒），请根据实际文件调整
+  chorusEnd: 37,     // 高潮结束时间（秒），请根据实际文件调整（30-40秒区间）
+  defaultVolume: 0.3 // 默认音量 30%
+};
+
+// ─── DOM Ready ───────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initNavScroll();
+  initRevealObserver();
+  initParallax();
+  initSnowParticles();
+  initCounters();
+  initSmoothAnchors();
+  initAudioSystem();
+});
+
+// ─── NAV SCROLL TRANSITION ───────────────────────────────
+function initNavScroll() {
+  const nav = document.getElementById('navbar');
+  const hero = document.getElementById('hero');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const heroH = hero.offsetHeight;
+        nav.classList.toggle('scrolled', window.scrollY > heroH * 0.6);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+// ─── MOBILE MENU ─────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── SCROLL REVEAL ───────────────────────────────────────
+function initRevealObserver() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+}
+
+// ─── PARALLAX SCROLL ─────────────────────────────────────
+function initParallax() {
+  const layers = document.querySelectorAll('.parallax-bg');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        layers.forEach(layer => {
+          const speed = parseFloat(layer.getAttribute('data-parallax')) || 0.2;
+          const rect = layer.getBoundingClientRect();
+          const parentTop = rect.top + scrollY;
+          const offset = (scrollY - parentTop) * speed;
+          layer.style.transform = 'translate3d(0, ' + offset + 'px, 0)';
+        });
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+// ─── SNOW PARTICLES ─────────────────────────────────────
+function initSnowParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const MAX = 80;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Snowflake {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x = Math.random() * canvas.width;
+      this.y = init ? Math.random() * canvas.height : -10;
+      this.r = Math.random() * 3.5 + 1;
+      this.speed = Math.random() * 1.6 + 0.4;
+      this.wind = Math.random() * 0.6 - 0.3;
+      this.opacity = Math.random() * 0.6 + 0.15;
+      this.swing = Math.random() * Math.PI * 2;
+      this.swingAmp = Math.random() * 1.2 + 0.3;
+    }
+    update() {
+      this.swing += 0.01;
+      this.x += this.wind + Math.sin(this.swing) * this.swingAmp * 0.3;
+      this.y += this.speed;
+      if (this.y > canvas.height + 10) this.reset(false);
+      if (this.x < -20) this.x = canvas.width + 20;
+      if (this.x > canvas.width + 20) this.x = -20;
+    }
+    draw(ctx) {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + this.opacity + ')';
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < MAX; i++) particles.push(new Snowflake());
+  (function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(ctx); });
+    requestAnimationFrame(animate);
+  })();
+}
+
+// ─── NUMBER COUNTER ─────────────────────────────────────
+function initCounters() {
+  const counters = document.querySelectorAll('.stat-number');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-target'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 2200;
+        const startTime = performance.now();
+
+        function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+
+        function update(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const current = Math.floor(easeOutExpo(progress) * target);
+          el.textContent = current + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target + suffix;
+        }
+
+        requestAnimationFrame(update);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(c => observer.observe(c));
+}
+
+// ─── SMOOTH ANCHORS ─────────────────────────────────────
+function initSmoothAnchors() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const navH = document.getElementById('navbar').offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navH - 20;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+}
+
+/* ================================================================
+   音频系统 — 高潮片段循环 + 自定义控件 + 浏览器兼容
+   ================================================================ */
+
+let audioInitialized = false;
+let isPlaying = false;
+
+function initAudioSystem() {
+  const audio = document.getElementById('bgm');
+  const audioBtn = document.getElementById('audioBtn');
+  const volumeSlider = document.getElementById('volumeSlider');
+  const wrapper = document.getElementById('audioCtrlWrapper');
+
+  // 初始静音，规避浏览器自动播放限制
+  audio.volume = 0;
+  audio.muted = true;
+
+  // 预加载后定位到高潮起点
+  audio.addEventListener('loadedmetadata', () => {
+    audio.currentTime = AUDIO_CONFIG.chorusStart;
+  });
+
+  // 如果已加载完毕（缓存命中），直接定位
+  if (audio.readyState >= 2) {
+    audio.currentTime = AUDIO_CONFIG.chorusStart;
+  }
+
+  // ── 高潮区间循环：当播放到chorusEnd时无缝跳回chorusStart ──
+  audio.addEventListener('timeupdate', () => {
+    if (audio.currentTime >= AUDIO_CONFIG.chorusEnd) {
+      audio.currentTime = AUDIO_CONFIG.chorusStart;
+    }
+  });
+
+  // ── 首次用户交互：0.8秒平滑淡入 ──
+  function onFirstInteraction() {
+    if (audioInitialized) return;
+    audioInitialized = true;
+
+    // 取消静音，从0开始淡入
+    audio.muted = false;
+    const targetVol = AUDIO_CONFIG.defaultVolume;
+    const fadeStart = performance.now();
+    const fadeDuration = 800; // 0.8秒
+
+    function fadeIn(now) {
+      const elapsed = now - fadeStart;
+      const progress = Math.min(elapsed / fadeDuration, 1);
+      // ease-out quad
+      const eased = 1 - (1 - progress) * (1 - progress);
+      audio.volume = eased * targetVol;
+      volumeSlider.value = Math.round(eased * targetVol * 100);
+
+      if (progress < 1) {
+        requestAnimationFrame(fadeIn);
+      } else {
+        audio.volume = targetVol;
+        volumeSlider.value = Math.round(targetVol * 100);
+        // 开始播放
+        audio.play().then(() => {
+          isPlaying = true;
+          updateAudioUI();
+        }).catch(() => {});
+      }
+    }
+
+    requestAnimationFrame(fadeIn);
+    // 移除所有首次交互监听
+    ['click', 'touchstart', 'keydown'].forEach(evt => {
+      document.removeEventListener(evt, onFirstInteraction);
+    });
+  }
+
+  ['click', 'touchstart', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, onFirstInteraction, { once: false });
+  });
+
+  // ── 播放/暂停切换（核心控制） ──
+  window.toggleAudio = function() {
+    if (!audioInitialized) {
+      // 如果还没初始化，手动触发
+      onFirstInteraction();
+      return;
+    }
+
+    if (isPlaying) {
+      // 暂停：0.5秒淡出
+      const fadeStart = performance.now();
+      const startVol = audio.volume;
+      const fadeDuration = 500;
+
+      function fadeOut(now) {
+        const elapsed = now - fadeStart;
+        const progress = Math.min(elapsed / fadeDuration, 1);
+        const eased = 1 - (1 - progress) * (1 - progress);
+        audio.volume = startVol * (1 - eased);
+        if (progress < 1) {
+          requestAnimationFrame(fadeOut);
+        } else {
+          audio.pause();
+          audio.volume = startVol; // 恢复音量以备下次播放
+          isPlaying = false;
+          updateAudioUI();
+        }
+      }
+      requestAnimationFrame(fadeOut);
+    } else {
+      // 播放：0.5秒淡入
+      audio.currentTime = AUDIO_CONFIG.chorusStart; // 确保从高潮起点开始
+      audio.volume = 0;
+      audio.play().then(() => {
+        const fadeStart = performance.now();
+        const targetVol = volumeSlider.value / 100;
+        const fadeDuration = 500;
+
+        function fadeIn(now) {
+          const elapsed = now - fadeStart;
+          const progress = Math.min(elapsed / fadeDuration, 1);
+          const eased = 1 - (1 - progress) * (1 - progress);
+          audio.volume = eased * targetVol;
+          if (progress < 1) {
+            requestAnimationFrame(fadeIn);
+          } else {
+            audio.volume = targetVol;
+            isPlaying = true;
+            updateAudioUI();
+          }
+        }
+        requestAnimationFrame(fadeIn);
+      }).catch(() => {});
+    }
+  };
+
+  // ── 导航栏音频按钮 ──
+  window.toggleAudioFromNav = function() {
+    window.toggleAudio();
+  };
+
+  // ── 音量滑块 ──
+  volumeSlider.addEventListener('input', () => {
+    const vol = volumeSlider.value / 100;
+    if (isPlaying || audioInitialized) {
+      audio.volume = vol;
+      audio.muted = false;
+    }
+  });
+
+  // 滑块改变时保持wrapper展开状态
+  volumeSlider.addEventListener('mousedown', () => {
+    wrapper.classList.add('expanded');
+  });
+  volumeSlider.addEventListener('touchstart', () => {
+    wrapper.classList.add('expanded');
+  });
+  document.addEventListener('mouseup', () => {
+    setTimeout(() => wrapper.classList.remove('expanded'), 300);
+  });
+  document.addEventListener('touchend', () => {
+    setTimeout(() => wrapper.classList.remove('expanded'), 300);
+  });
+
+  // ── 更新按钮UI ──
+  function updateAudioUI() {
+    const icon = audioBtn.querySelector('i');
+    if (isPlaying) {
+      audioBtn.classList.add('playing');
+      icon.className = 'fa-solid fa-pause';
+      // 导航栏图标同步
+      const navBtn = document.getElementById('navAudioBtn');
+      if (navBtn) {
+        navBtn.querySelector('i').className = 'fa-solid fa-music';
+        navBtn.style.color = 'var(--glacier-light)';
+      }
+    } else {
+      audioBtn.classList.remove('playing');
+      icon.className = 'fa-solid fa-play';
+      const navBtn = document.getElementById('navAudioBtn');
+      if (navBtn) {
+        navBtn.querySelector('i').className = 'fa-solid fa-music';
+        navBtn.style.color = '';
+      }
+    }
+  }
+}
+</script>
+
+</body>
+</html>
